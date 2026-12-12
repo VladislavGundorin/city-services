@@ -1,0 +1,26 @@
+flowchart LR
+    APP[CityServicesApp] --> SL[ServiceLocator]
+    APP --> AS[AppState]
+    APP --> SCREENS[UI-экраны]
+
+    LOGIN[LoginScreen] --> SL
+    SERVICES[ServicesScreen] --> SL
+    SERVICES --> AS
+    REQUESTS[RequestsScreen] --> SL
+    DETAILS[ServiceDetailScreen] --> SL
+    NOTIFICATIONS[NotificationsScreen] --> AS
+
+    SL --> API[CityApi]
+    SL --> FAKE[FakeApi]
+    SL --> DB[AppDatabase]
+    SL --> SESSION[SessionStore]
+    SL --> VALIDATOR[RequestValidator]
+    SL --> ANALYTICS[AnalyticsTracker]
+    SL --> AS
+    SL --> MODELS[Общие модели]
+
+    API --> MODELS
+    FAKE --> MODELS
+    DB --> MODELS
+    DAO[RequestDao] --> MODELS
+    AS --> MODELS

@@ -1,0 +1,58 @@
+flowchart TB
+    subgraph PRESENTATION["Представление"]
+        UI["Compose-экраны"]
+        VM["ViewModel и UiState"]
+        NAV["Типизированное состояние навигации"]
+    end
+
+    subgraph APPLICATION["Сценарии приложения"]
+        AUTH["Вход и выход"]
+        CATALOG["Получение каталога"]
+        CREATE["Создание заявки"]
+        REFRESH["Обновление заявок"]
+        SYNC["SyncCoordinator"]
+    end
+
+    subgraph DOMAIN["Доменные контракты и правила"]
+        REPOS["Интерфейсы репозиториев"]
+        RULES["Модели, статусы и валидация"]
+        PORTS["Интерфейс аналитики и часы"]
+    end
+
+    subgraph DATA["Реализации и преобразования"]
+        IMPL["Реализации репозиториев"]
+        MAPPERS["Мапперы DTO, Entity и доменных моделей"]
+    end
+
+    subgraph SOURCES["Источники данных"]
+        API["CityApi и FakeApi"]
+        ROOM["Room: заявки и уведомления"]
+        STORE["DataStore: сессия"]
+        LOG["Android Log"]
+    end
+
+    CONTAINER["AppContainer: сборка объектов"]
+
+    UI --> VM
+    UI --> NAV
+    VM --> AUTH
+    VM --> CATALOG
+    VM --> CREATE
+    VM --> REFRESH
+    AUTH --> REPOS
+    CATALOG --> REPOS
+    CREATE --> REPOS
+    CREATE --> RULES
+    CREATE --> PORTS
+    REFRESH --> REPOS
+    SYNC --> REFRESH
+    SYNC --> REPOS
+    IMPL -. реализует .-> REPOS
+    IMPL --> MAPPERS
+    IMPL --> API
+    IMPL --> ROOM
+    IMPL --> STORE
+    LOG -. реализует .-> PORTS
+    CONTAINER -. создаёт и связывает .-> VM
+    CONTAINER -. создаёт и связывает .-> IMPL
+    CONTAINER -. создаёт и связывает .-> SYNC

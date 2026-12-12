@@ -1,0 +1,17 @@
+flowchart LR
+    USER[Пользователь] --> UI[Compose UI]
+    UI --> SL[ServiceLocator]
+
+    SL --> API[CityApi / FakeApi]
+    SL --> ROOM[Room / RequestDao]
+    SL --> SESSION[DataStore / SessionStore]
+    SL --> ANALYTICS[AnalyticsTracker]
+
+    API --> SL
+    ROOM --> SL
+    SESSION --> SL
+
+    SL --> STATE[AppState]
+    STATE --> UI
+
+    UI -. прямое чтение и изменение .-> STATE

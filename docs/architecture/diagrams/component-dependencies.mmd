@@ -1,0 +1,27 @@
+flowchart TD
+    UI[Пользовательский интерфейс]
+    CORE[ServiceLocator]
+    STATE[AppState]
+    DOMAIN[Доменная логика]
+    NETWORK[CityApi / FakeApi]
+    STORAGE[Room / DataStore]
+    MODEL[Общие модели]
+    ANALYTICS[AnalyticsTracker]
+    UTIL[Вспомогательные функции]
+
+    UI --> CORE
+    UI --> STATE
+    UI --> DOMAIN
+    UI --> MODEL
+    UI --> UTIL
+
+    CORE --> NETWORK
+    CORE --> STORAGE
+    CORE --> DOMAIN
+    CORE --> STATE
+    CORE --> MODEL
+    CORE --> ANALYTICS
+
+    NETWORK --> MODEL
+    STORAGE --> MODEL
+    STATE --> MODEL
